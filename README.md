@@ -6,7 +6,8 @@ Universidad Tecnológica de Querétaro (UTEQ) – Periodo Sep-Dic 2026
 ## Integrantes
 
 - Luis Jair Campuzano Morales
-- Samuel Daniel Monrony Hernadez​
+- Samuel Daniel Monroy Hernadez​
+- Jesus Alejandro Velazques Ortiz
 
 ## Descripción general
 
