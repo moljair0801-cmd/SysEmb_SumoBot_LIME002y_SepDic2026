@@ -6,7 +6,7 @@ Proyecto Final de Sistemas Embebidos – Universidad Tecnológica de Querétaro 
 
 - Luis Jair Campuzano Morales
 - Samuel Daniel Monroy Hernández
-- Jesús Alejandro Velázquez Ortiz 
+- Jesús Alejandro Velázquez Ortiz
 
 ## Descripción general
 
