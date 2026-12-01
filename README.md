@@ -6,7 +6,8 @@ Proyecto Final de Sistemas Embebidos – Universidad Tecnológica de Querétaro 
 
 - Luis Jair Campuzano Morales
 - Samuel Daniel Monroy Hernández
-- Jesús Alejandro Velázquez Ortiz   
+- Jesús Alejandro Velázquez Ortiz 
+
 ## Descripción general
 
 Minisumobot de dos ruedas controlado de forma manual con un **control de Xbox**. El ESP32 se encarga de la conexión con el control y la placa **STM32F407 (STM32F407G-DISC1)** procesa las órdenes para mover los motores mediante un puente H.
