@@ -1,64 +1,60 @@
-# SumoBot UTEQ – Robot Sumo Autónomo y Manual con STM32
+# MiniSumoBot UTEQ – Minisumo Controlado con Xbox, STM32 y ESP32
 
-Proyecto Final de Sistemas Embebidos (Etapa 1)
-Universidad Tecnológica de Querétaro (UTEQ) – Periodo Sep-Dic 2026
+Proyecto Final de Sistemas Embebidos – Universidad Tecnológica de Querétaro (UTEQ) – Periodo Sep-Dic 2026
 
 ## Integrantes
 
 - Luis Jair Campuzano Morales
-- Samuel Daniel Monrony Hernadez​
-
+- Samuel Daniel Monroy Hernández
+- Jesús Alejandro Velázquez Ortiz   
 ## Descripción general
 
-Robot sumo controlado por un microcontrolador **STM32F407 (STM32F407G-DISC1)** que puede operar en dos modos:
+Minisumobot de dos ruedas controlado de forma manual con un **control de Xbox**. El ESP32 se encarga de la conexión con el control y la placa **STM32F407 (STM32F407G-DISC1)** procesa las órdenes para mover los motores mediante un puente H.
 
-- **Modo autónomo:** detecta al oponente, lo empuja fuera del dojo circular de borde blanco y evita salirse él mismo.
-- **Modo manual:** se controla desde el celular por Bluetooth (módulo HC-05 por UART).
-
-La velocidad de los motores se regula con un **control PID** usando encoders como retroalimentación.
+El robot va montado en una carcasa diseñada para el formato minisumo y se alimenta por completo con pilas, por lo que no depende de ningún cable externo.
 
 ## Problemática y justificación
 
-El robot sumo es un reto clásico de robótica móvil que integra en un solo sistema sensado, control en tiempo real y accionamiento de motores. Permite aplicar los temas de la materia: manejo de GPIO (entradas digitales), temporizadores con PWM, comunicación UART, control PID y diseño de máquinas de estados en un microcontrolador STM32.
+El robot sumo es un reto clásico de robótica móvil que integra sensado, control en tiempo real y accionamiento de motores en un solo sistema. Este proyecto permite aplicar los temas de la materia: GPIO, temporizadores con PWM, comunicación UART y programación de un microcontrolador STM32, además de la integración con un segundo microcontrolador (ESP32) para la comunicación inalámbrica con el control.
 
 ## Arquitectura del sistema
 
-**Entradas**
-- Sensores IR de línea (2 a 4): detectan el borde blanco del dojo (entradas digitales).
-- Sensores de distancia para detectar al oponente (2 a 3): frontal y laterales.
-- Botón de inicio (entrada digital) con retardo de arranque de 5 s.
-- Módulo Bluetooth HC-05 (UART): recibe los comandos del modo manual.
-- Encoders de los motores: miden la velocidad para el control PID.
+### Entradas
 
-**Procesamiento**
-- STM32F407 con máquina de estados (espera, búsqueda, ataque, evasión de borde), modo manual y control PID.
+- Control de Xbox: envía los comandos de movimiento (avanzar, retroceder, girar y detener) por Bluetooth al ESP32.
+- ESP32: recibe las órdenes del control y las pasa a la STM32F407.
 
-**Salidas**
-- 2 motores DC con reductor controlados por **PWM** (timers del STM32) mediante un driver de puente H.
-- LEDs de estado (opcional).
+### Procesamiento
 
-**Alimentación**
-- Batería LiPo 2S (7.4 V) para motores, con reguladores para la lógica (5 V / 3.3 V).
+- STM32F407 (STM32F407G-DISC1): interpreta los comandos recibidos y genera las señales PWM y de dirección para los motores.
+- ESP32: interfaz inalámbrica con el control de Xbox.
+
+### Salidas
+
+- 2 motores N20 con reductor y ruedas especiales para sumobot.
+- Puente H L298 para controlar la velocidad (PWM) y el sentido de giro de los motores.
+
+### Alimentación
+
+- Pilas para las placas (STM32 y ESP32).
+- Pilas independientes para los motores.
+
+### Estructura física
+
+- Carcasa para el minisumobot que aloja las placas, el puente H, los motores y las pilas.
 
 ## Lógica de control
 
-**Modo autónomo**
-1. **Espera:** el robot permanece detenido hasta presionar el botón y transcurre el retardo de 5 s.
-2. **Búsqueda:** gira en su lugar hasta detectar al oponente.
-3. **Ataque:** avanza con PWM alto hacia el oponente.
-4. **Evasión de borde:** si un sensor de línea detecta blanco, retrocede y gira para volver al centro. Tiene prioridad sobre los demás estados.
-
-**Modo manual**
-- Se activa con un comando Bluetooth. Desde el celular se envían comandos para avanzar, retroceder, girar y detener.
-
-**Control PID**
-- Los encoders miden la velocidad de cada motor y el STM32 ajusta el PWM para mantenerla en el valor deseado.
+1. El control de Xbox envía los comandos por Bluetooth al ESP32.
+2. El ESP32 transmite la orden a la STM32F407.
+3. La STM32F407 ajusta el PWM y la dirección de cada motor a través del puente H L298.
+4. El robot avanza, retrocede, gira o se detiene según el comando recibido.
 
 ## Plan por etapas
 
 | Etapa | Objetivo |
-|---|---|
-| 1 (actual) | Presentación de la propuesta, viabilidad y arquitectura |
+|-------|----------|
+| 1 (real) | Presentación de la propuesta, viabilidad y arquitectura. |
 | 2 | Demostración del 75% de los módulos funcionando de forma aislada y 50% de avance en el prototipo físico |
 | 3 | Entrega final: funcionamiento al 100%, prototipo completo y revisión del código fuente |
 
@@ -73,6 +69,9 @@ El robot sumo es un reto clásico de robótica móvil que integra en un solo sis
 
 ## Herramientas
 
-- Microcontrolador: STM32F407G-DISC1
-- Entorno de desarrollo: [STM32CubeIDE]
-- Lenguaje: C
+- Microcontroladores: STM32F407G-DISC1 y ESP32
+- Entorno de desarrollo: STM32CubeIDE (STM32) y Arduino IDE (ESP32)
+- Driver de motores: puente H L298
+- Motores: 2 × N20 con ruedas especiales para sumobot
+- Control: mando de Xbox
+- Lenguaje: C / C++
