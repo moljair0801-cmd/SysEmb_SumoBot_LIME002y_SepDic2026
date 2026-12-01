@@ -64,8 +64,13 @@ El robot sumo es un reto clásico de robótica móvil que integra sensado, contr
 ```
 /
 ├── README.md
-└── presentacion/
-    └── Presentacion_Etapa1_SumoBot.pptx
+├── presentacion/
+│   └── Presentacion_Etapa1_SumoBot.pptx
+├── stm32/        (código de la STM32)
+├── esp32/        (código del ESP32 para el control de Xbox)
+├── Piezas/       (diseños de chasis y tapa)
+└── docs/         (reporte PDF, diagramas y costos)
+
 ```
 
 ## Herramientas
