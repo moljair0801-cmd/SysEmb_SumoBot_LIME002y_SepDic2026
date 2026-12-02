@@ -33,7 +33,7 @@ El robot sumo es un reto clásico de robótica móvil que integra sensado, contr
 ### Salidas
 
 - 2 motores N20 con reductor y ruedas especiales para sumobot.
-- Puente H L298 para controlar la velocidad (PWM) y el sentido de giro de los motores.
+- Puente H L298 para activar los motores.
 
 ### Alimentación
 
